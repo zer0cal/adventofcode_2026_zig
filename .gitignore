@@ -1,4 +1,8 @@
+input/
 .zig-cache/
 zig-out/
-zig-pkg/
-*.o
+/release/
+/debug/
+/build/
+/build-*/
+/docgen_tmp/
