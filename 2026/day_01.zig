@@ -1,14 +1,14 @@
 const std = @import("std");
-const buildin = @import("builtin");
+const builtin = @import("builtin");
 
 const HashMap = std.AutoHashMap(u32, u32);
 
-const delimiter: []const u8 = if (buildin.os.tag == .windows) "\r\n" else "\n";
+const delimiter: []const u8 = if (builtin.os.tag == .windows) "\r\n" else "\n";
 
 fn getCounts(counts: *HashMap, input: []const u8) !void {
     var token_iter = std.mem.tokenizeAny(u8, input, delimiter);
     while (token_iter.next()) |token| {
-        const key = std.fmt.parseInt(u32, token, 10) catch continue;
+        const key = try std.fmt.parseInt(u32, token, 10);
         if (counts.getPtr(key)) |value| {
             value.* += 1;
         } else {
@@ -22,7 +22,7 @@ pub fn part1(input: []const u8) !u32 {
     defer _ = sa.deinit();
     const alloc = sa.allocator();
 
-    var counts = HashMap.init(alloc);
+    var counts: HashMap = .init(alloc);
     defer counts.deinit();
     try getCounts(&counts, input);
 
@@ -58,7 +58,7 @@ pub fn part2(input: []u8) !u32 {
     defer _ = sa.deinit();
     const alloc = sa.allocator();
 
-    var counts = HashMap.init(alloc);
+    var counts: HashMap = .init(alloc);
     defer counts.deinit();
     try getCounts(&counts, input);
 
