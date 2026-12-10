@@ -5,15 +5,15 @@ const HashMap = std.AutoHashMap(u8, u32);
 
 const COLORS = "roygbv";
 
-const ColorIter = struct {
+const ColorRingIterator = struct {
     index: usize = 0,
     len: usize,
 
-    const init: ColorIter = .{
+    const init: ColorRingIterator = .{
         .len = COLORS.len,
     };
 
-    pub fn next(self: *ColorIter) ?u8 {
+    pub fn next(self: *ColorRingIterator) ?u8 {
         if (self.index + 1 == self.len) {
             self.index = 0;
         } else {
@@ -24,11 +24,11 @@ const ColorIter = struct {
 };
 
 pub fn part1(input: []const u8) !u32 {
-    var color_iter: ColorIter = .init;
+    var iter: ColorRingIterator = .init;
     var dist: u32 = 0;
     for (input) |program_color| {
         if (!std.mem.containsAtLeastScalar(u8, COLORS, program_color, 1)) break;
-        inner: while (color_iter.next()) |color| : (dist += 1) {
+        inner: while (iter.next()) |color| : (dist += 1) {
             if (color == program_color) {
                 dist += 1;
                 break :inner;
@@ -68,8 +68,7 @@ pub fn part2(input: []const u8) !u32 {
             dist += next_dist;
             next_dist = 5;
         } else {
-            const count_dist = (count - 1) * 6;
-            dist += next_dist + count_dist;
+            dist += next_dist + (count - 1) * 6;
             next_dist = 5;
         }
     }
